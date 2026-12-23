@@ -121,7 +121,7 @@ def history(
     description="Retrieve one sentiment record by its ID.",
 )
 def history_by_id(
-    record_id: Annotated[int, Path(gt=0)],
+    record_id: Annotated[int, Path(gt=0, le=2_147_483_647)],
     db: Annotated[Session, Depends(get_db)],
 ) -> SentimentResponse:
     """Retrieve one sentiment record or return a not-found response."""
@@ -149,7 +149,7 @@ def history_by_id(
     description="Delete one sentiment record by its ID.",
 )
 def delete_history_by_id(
-    record_id: Annotated[int, Path(gt=0)],
+    record_id: Annotated[int, Path(gt=0, le=2_147_483_647)],
     db: Annotated[Session, Depends(get_db)],
 ) -> Response:
     """Delete one sentiment record and return an empty response."""
